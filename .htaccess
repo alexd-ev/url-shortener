@@ -3,6 +3,6 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([a-zA-Z0-9]+)$ index.php?code=$1 [L]
 
-<Files "urls.json">
+<FilesMatch "urls\.json$">
     Require all denied
-</Files>
+</FilesMatch>

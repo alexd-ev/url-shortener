@@ -12,11 +12,17 @@ function getUrls(): array
 
 function saveUrls(array $urls): void
 {
+    $dir = dirname(DATA_FILE);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
+
     $result = file_put_contents(DATA_FILE, json_encode($urls, JSON_PRETTY_PRINT), LOCK_EX);
     if ($result === false) {
         die("Error: PHP does not have permission to write to " . DATA_FILE);
     }
 }
+
 
 
 function generateUniqueCode(array $existingUrls, int $length = 6): string
