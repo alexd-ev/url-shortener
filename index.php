@@ -1,6 +1,6 @@
 <?php
-require_once 'storage.php';
-require_once 'redirect.php';
+require_once __DIR__ . '/src/storage.php';
+require_once __DIR__ . '/src/redirect.php';
 
 $urls = getUrls();
 
@@ -48,4 +48,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['long_url'])) {
 $savedUrls = array_reverse($urls, true);
 
 // 4. Display the HTML page
-require_once 'view.php';
+require_once __DIR__ . '/src/view.php';

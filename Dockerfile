@@ -8,7 +8,8 @@ RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 RUN a2enmod rewrite
 
 # Copy project files into the Apache web directory
-COPY . /var/www/html/
+COPY .htaccess index.php /var/www/html/
+COPY src/ /var/www/html/src/
 
 # Set proper permissions for the Apache user
 RUN mkdir -p /var/www/html/data \

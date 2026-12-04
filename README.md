@@ -46,16 +46,16 @@ url-shortener/
 │   └── aws-deployment.md                   - AWS Deployment documentation
 ├── images/
 │   └── url-shortener-web-page.png          - Web page screenshot
-├── src/main/
+├── src/
+│   ├── redirect.php                        - Long URL redirecting logic
+│   ├── storage.php                         - JSON short URL saving and retrieving
+│   └── view.php                            - User interface HTML markup
 ├── .htaccess                               - Apache rewrite configuration
 ├── Dockerfile                              - Docker image configuration
 ├── Dockerrun.aws.json                      - Amazon Elastic Beanstalk configuration
 ├── index.php                               - Main application entrypoint
 ├── LICENSE                                 - GPL-3.0 licence
-├── README.md                               - Documentation
-├── redirect.php                            - Long URL redirecting logic
-├── storage.php                             - JSON short URL saving and retrieving
-└── view.php                                - User interface HTML markup
+└── README.md                               - Documentation
 ```
 
 ## Remotely using Docker

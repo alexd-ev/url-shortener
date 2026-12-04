@@ -1,8 +1,9 @@
 RewriteEngine On
+
+# Block direct browser access to src/ and data/ folders
+RewriteRule ^(src|data)/ - [F,L]
+
+# Route clean short codes to index.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([a-zA-Z0-9]+)$ index.php?code=$1 [L]
-
-<FilesMatch "urls\.json$">
-    Require all denied
-</FilesMatch>
