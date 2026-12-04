@@ -9,13 +9,22 @@ if (isset($_GET['code'])) {
     handleRedirect($_GET['code'], $urls);
 }
 
-// Build the base URL once so both the form result and the table can use it
 $baseUrl = rtrim("http://" . $_SERVER['HTTP_HOST'] . dirname($_SERVER['PHP_SELF']), '/');
-
-// 2. Handle form submission
 $shortUrl = '';
 $error = '';
+$message = '';
 
+// 2. Handle Delete Request
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['delete_code'])) {
+    $deleteCode = $_POST['delete_code'];
+    if (isset($urls[$deleteCode])) {
+        unset($urls[$deleteCode]);
+        saveUrls($urls);
+        $message = "Short URL ($deleteCode) deleted.";
+    }
+}
+
+// 3. Handle Create Short URL Form Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['long_url'])) {
     $longUrl = filter_var($_POST['long_url'], FILTER_SANITIZE_URL);
 
@@ -38,5 +47,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['long_url'])) {
 // Reverse array so newest links show first in the table
 $savedUrls = array_reverse($urls, true);
 
-// 3. Display the HTML page
+// 4. Display the HTML page
 require_once 'view.php';

@@ -10,7 +10,7 @@
         <style>
             body {
                 font-family: sans-serif;
-                max-width: 700px;
+                max-width: 750px;
                 margin: 50px auto;
                 padding: 0 15px;
             }
@@ -40,6 +40,18 @@
                 margin-top: 20px;
                 background: #f0f0f0;
                 border: 1px solid #ccc;
+            }
+
+            .delete-btn {
+                background: #e53935;
+                color: white;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 3px;
+            }
+
+            .delete-btn:hover {
+                background: #c62828;
             }
 
             table {
@@ -77,6 +89,10 @@
             </div>
         <?php endif; ?>
 
+        <?php if (!empty($message)): ?>
+            <div class="result"><?= htmlspecialchars($message) ?></div>
+        <?php endif; ?>
+
         <?php if (!empty($error)): ?>
             <div class="error"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
@@ -84,12 +100,14 @@
         <!-- Toggle Button -->
         <div>
             <button type="button" class="toggle-btn" onclick="toggleUrls()">
-                View Shortened URLs (<?= count($savedUrls) ?>)
+                <?= !empty($message) ? 'Hide' : 'View' ?> Shortened URLs
+                (<?= count($savedUrls) ?>)
             </button>
         </div>
 
-        <!-- Hidden Table of Saved URLs -->
-        <div id="urls-table" style="display: none;">
+        <!-- Table of Saved URLs (stays open automatically right after deleting a link) -->
+        <div id="urls-table"
+            style="display: <?= !empty($message) ? 'block' : 'none' ?>;">
             <?php if (empty($savedUrls)): ?>
                 <p>No URLs have been shortened yet.</p>
             <?php else: ?>
@@ -100,6 +118,7 @@
                             <th>Original URL</th>
                             <th>Clicks</th>
                             <th>Created</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -112,6 +131,15 @@
                                 <td><?= htmlspecialchars($data['long_url']) ?></td>
                                 <td><?= (int) $data['clicks'] ?></td>
                                 <td><?= htmlspecialchars($data['created_at']) ?></td>
+                                <td>
+                                    <form method="POST" style="margin: 0;"
+                                        onsubmit="return confirm('Delete this short URL?');">
+                                        <input type="hidden" name="delete_code"
+                                            value="<?= htmlspecialchars($code) ?>">
+                                        <button type="submit"
+                                            class="delete-btn">Delete</button>
+                                    </form>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
