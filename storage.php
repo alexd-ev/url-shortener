@@ -1,5 +1,5 @@
 <?php
-define('DATA_FILE', 'urls.json');
+define('DATA_FILE', 'data/urls.json');
 
 function getUrls(): array
 {
