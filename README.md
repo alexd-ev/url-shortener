@@ -53,9 +53,9 @@ url-shortener/
 ├── .htaccess                               - Apache rewrite configuration
 ├── Dockerfile                              - Docker image configuration
 ├── Dockerrun.aws.json                      - Amazon Elastic Beanstalk configuration
-├── index.php                               - Main application entrypoint
 ├── LICENSE                                 - GPL-3.0 licence
-└── README.md                               - Documentation
+├── README.md                               - Documentation
+└── index.php                               - Main application entrypoint
 ```
 
 ## Remotely using Docker
