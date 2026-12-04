@@ -9,7 +9,10 @@ if (isset($_GET['code'])) {
     handleRedirect($_GET['code'], $urls);
 }
 
-// 2. Otherwise, handle form submission
+// Build the base URL once so both the form result and the table can use it
+$baseUrl = rtrim("http://" . $_SERVER['HTTP_HOST'] . dirname($_SERVER['PHP_SELF']), '/');
+
+// 2. Handle form submission
 $shortUrl = '';
 $error = '';
 
@@ -26,12 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['long_url'])) {
         ];
         saveUrls($urls);
 
-        $baseUrl = "http://" . $_SERVER['HTTP_HOST'] . dirname($_SERVER['PHP_SELF']);
-        $shortUrl = rtrim($baseUrl, '/') . '/' . $shortCode;
+        $shortUrl = $baseUrl . '/' . $shortCode;
     } else {
         $error = "Please enter a valid URL (including http:// or https://).";
     }
 }
+
+// Reverse array so newest links show first in the table
+$savedUrls = array_reverse($urls, true);
 
 // 3. Display the HTML page
 require_once 'view.php';
