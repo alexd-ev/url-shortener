@@ -31,7 +31,7 @@ Download the latest released `url-shortener-1.0.0.zip` archive found here: https
 
 Go to environment domain public URL.
 
-If the ECR image was to be used rather than building the `Dockerfile` in the instance, add this image configuration to `Dockerrun.aws.json` after line 2, then just zip `.ebextensions/` + `Dockerrun.aws.json` and upload to Elastic Beanstalk:
+If the ECR image was to be used rather than building the [`Dockerfile`](../Dockerfile) in the instance, add this image configuration to [`Dockerrun.aws.json`](../Dockerrun.aws.json) after line 2, then just zip [`.ebextensions/`](../.ebextensions) + [`Dockerrun.aws.json`](../Dockerrun.aws.json) and upload to Elastic Beanstalk:
 ```json
 "Image": {
     "Name": "YOUR_AWS_ACCOUNT_ID.dkr.ecr.YOUR_REGION.amazonaws.com/YOUR_REPOSITORY_NAME",
