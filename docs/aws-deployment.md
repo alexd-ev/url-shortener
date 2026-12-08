@@ -22,7 +22,7 @@ Now can push app image to ECR:
 ```bash
 docker push <your_copied_repository_uri>:1.0.0
 ```
-Next create an ECS cluster using the express mode. Upload the ECR image that has been pushed. Finally, in additional configurations give the cluster a name, and for the compute choose 0.25 vCPU and 0.5 GB memory as it is enough for this small footprint web app.
+Next create an ECS cluster using the express mode. Express mode automatically configures the task definition for Fargate for automatically scaling and managing instances and also creates a load balancer for the service. Upload the ECR image that has been pushed. Finally, in additional configurations give the cluster a name, and for the compute choose 0.25 vCPU and 0.5 GB memory as it is enough for this small footprint web app.
 
 Go to the service public URL.
 
